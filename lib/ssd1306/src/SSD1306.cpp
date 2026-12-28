@@ -132,7 +132,7 @@ void SSD1306::setContrast(uint8_t Contrast) {
  * @param color colors::BLACK, colors::WHITE or colors::INVERSE
  */
 void SSD1306::drawPixel(int16_t x, int16_t y, colors Color) {
-  if ((x < 0) || (y < 0) || (y >= this->height))
+  if ((x < 0) || (x >= this->width) || (y < 0) || (y >= this->height))
     return;
 
   if (Size == size::W128xH32)

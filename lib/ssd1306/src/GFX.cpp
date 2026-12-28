@@ -21,11 +21,12 @@ void GFX::drawChar(int x, int y, char chr, int scale, colors color) {
   if (chr > 0x7E)
     return; // chr > '~'
 
-  for (uint8_t i = 0; i < this->font[1]; i++) {
-    uint32_t line = ((uint8_t)(this->font)[(chr - 0x20) * (this->font)[1] + i + 2]);
+  for (uint8_t column = 0; column < this->font[1]; column++) {
+    uint32_t line = ((uint8_t)(this->font)[(chr - 0x20) * (this->font)[1] + column + 2]);
 
-    for (int8_t j = 0; j < this->font[0]; j++, line >>= 1) {
-      this->drawFillRectangle((x + i) * scale, (y + j) * scale, scale, scale, (colors)(line & 1));
+    for (int8_t row = 0; row < this->font[0]; row++, line >>= 1) {
+      this->drawFillRectangle(x + column * scale, y + row * scale, scale, scale,
+                              (colors)(line & 1));
     }
   }
 }
@@ -43,7 +44,7 @@ void GFX::drawString(int x, int row, std::string str, int scale, colors color) {
 
   while (str.length()) {
     this->drawChar(x_tmp, row, str.front(), scale, color);
-    x_tmp += ((uint8_t)font[1]) + 1;
+    x_tmp += (font[1] + 1) * scale;
     str.erase(str.begin());
   }
 }
