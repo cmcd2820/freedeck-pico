@@ -12,6 +12,7 @@ project(freedeck-pico C CXX ASM)
 
 # initialize the Raspberry Pi Pico SDK
 pico_sdk_init()
+add_compile_definitions(u_int8_t=uint8_t)
 set(CMAKE_EXPORT_COMPILE_COMMANDS true)
 download_project(
   PROJ fatfs_pico

@@ -13,6 +13,7 @@ uint32_t last_data_received = 0;
 uint32_t last_action = 0;
 uint32_t last_human_action = 0;
 Button buttons[BD_COUNT];
+static const uint8_t button_pins[BD_COUNT] = BUTTON_PINS_LIST;
 GFX *oled[BD_COUNT];
 sd_card_t *pSD = 0;
 FIL fil;
@@ -240,10 +241,7 @@ void load_page(uint16_t page_index, bool force_load_images = false) {
 }
 
 void check_button_state(uint8_t buttonIndex) {
-  set_mux_address(buttonIndex, TYPE_BUTTON);
-  sleep_ms(1);
-  uint8_t state = gpio_get(BUTTON_PIN);
-
+  uint8_t state = gpio_get(button_pins[buttonIndex]);
   buttons[buttonIndex].update(state);
 }
 
