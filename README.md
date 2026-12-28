@@ -18,6 +18,7 @@ Download the compiled firmware or compile it yourself (if you need to make chang
 
 The default build targets 6 screens. Build from a Visual Studio Developer PowerShell with `arm-none-eabi-gcc` on `PATH`. To build 16-screen hardware, set `FREDECK_SCREEN_COUNT` to `16`:
 
+Powershell:
 ```powershell
 cmake -S . -B build-6 -G "NMake Makefiles"
 cmake --build build-6
@@ -25,6 +26,8 @@ cmake --build build-6
 cmake -S . -B build-16 -G "NMake Makefiles" -DFREDECK_SCREEN_COUNT=16
 cmake --build build-16
 ```
+
+Debian:
 ```Debian default 6 screen
 sudo apt update
 sudo apt install git cmake build-essential gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
