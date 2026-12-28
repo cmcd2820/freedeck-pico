@@ -10,6 +10,12 @@ set(CMAKE_CXX_STANDARD 17)
 include(pico_sdk_import.cmake)
 project(freedeck-pico C CXX ASM)
 
+set(FREDECK_SCREEN_COUNT "6" CACHE STRING "Number of FreeDeck screens (6 or 16)")
+set_property(CACHE FREDECK_SCREEN_COUNT PROPERTY STRINGS 6 16)
+if(NOT FREDECK_SCREEN_COUNT STREQUAL "6" AND NOT FREDECK_SCREEN_COUNT STREQUAL "16")
+  message(FATAL_ERROR "FREDECK_SCREEN_COUNT must be 6 or 16")
+endif()
+
 # initialize the Raspberry Pi Pico SDK
 pico_sdk_init()
 add_compile_definitions(u_int8_t=uint8_t)
@@ -27,6 +33,7 @@ if (TARGET tinyusb_device)
     
     add_library(settings INTERFACE)
     target_include_directories(settings INTERFACE ${CMAKE_CURRENT_LIST_DIR})
+    target_compile_definitions(settings INTERFACE BD_COUNT=${FREDECK_SCREEN_COUNT})
 
     add_executable(${PROJECT_NAME} main.cpp)
     target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_LIST_DIR})

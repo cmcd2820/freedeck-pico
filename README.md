@@ -2,23 +2,46 @@
 
 ### This is a port of the FreeDeck-ino code to the pico-sdk
 
-### It is still considered unstable. Be brave and help me testing it :)
+### It is still considered unstable. Be brave and help me testing it :)  This is a fork from the unstable code that may or may not be even more unstable.
 
 ## PCB availabe [here](https://github.com/FreeYourStream/freedeck-hardware/tree/master/3x2/ThroughHole/raspberry_pi_pico)
+
+## PCB 16 screen [here](https://github.com/cmcd2820/freedeck-pico/tree/main/CircuitBoard)
+
+## The 6 screen (3x2) has a splash screen on boot.  Why?  Because I wanted to.
 
 # Installation
 
 Download the compiled firmware or compile it yourself (if you need to make changes to the settings)
 
+### Building for 6-screen and 16-screen hardware
+
+The default build targets 6 screens. Build from a Visual Studio Developer PowerShell with `arm-none-eabi-gcc` on `PATH`. To build 16-screen hardware, set `FREDECK_SCREEN_COUNT` to `16`:
+
+```powershell
+cmake -S . -B build-6 -G "NMake Makefiles"
+cmake --build build-6
+
+cmake -S . -B build-16 -G "NMake Makefiles" -DFREDECK_SCREEN_COUNT=16
+cmake --build build-16
+```
+
+The 6-screen firmware displays the fixed FreeDeck/Pico startup splash for three seconds before loading the configured page. The 16-screen firmware keeps its existing startup logos.
+
 ### Stable
 
 The newest stable version can be downloaded [here](https://github.com/koriwi/freedeck-pico/releases)
+
+This fork is available [here](https://github.com/cmcd2820/freedeck-pico/releases)
 
 ### Dev
 
 The newest dev version. Has the newest features and fixes, but it may be not be as stable as the Stable version
 
 Can be downloaded [here](https://github.com/koriwi/freedeck-pico/releases/download/dev/freedeck-pico.uf2)
+
+### Fork
+This fork is from [here]https://github.com/cmcd2820/freedeck-pico/ and has NOT been submitted back to the origin because a 16 screen Freedeck is kind of ridiculous. 
 
 ## Flashing
 

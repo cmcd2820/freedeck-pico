@@ -33,8 +33,38 @@ void init_oleds(uint8_t oled_speed, uint8_t pre_charge_period, uint8_t refresh_f
     oled[i] = new GFX(OLED_ADDRESS, size::W128xH64, bus);
     set_mux_address(i);
     oled[i]->init(pre_charge_period, refresh_frequency);
+#if BD_COUNT == 16
     i % 2 ? oled[i]->display(logo) : oled[i]->display(fdlogo);
+#endif
   }
+}
+
+void show_boot_splash() {
+#if BD_COUNT == 6
+  for (uint8_t i = 0; i < BD_COUNT; i++) {
+    set_mux_address(i);
+    oled[i]->clear();
+    switch (i) {
+    case 0:
+    case 5:
+      oled[i]->display(boot_freedeck_logo);
+      break;
+    case 1:
+      oled[i]->drawString(40, 28, "Freedeck");
+      oled[i]->display();
+      break;
+    case 2:
+    case 3:
+      oled[i]->display(boot_pico_logo);
+      break;
+    case 4:
+      oled[i]->drawString(52, 28, "Pico");
+      oled[i]->display();
+      break;
+    }
+  }
+  sleep_ms(3000);
+#endif
 }
 
 void init_sdcard() {

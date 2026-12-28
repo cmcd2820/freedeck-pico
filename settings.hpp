@@ -3,7 +3,18 @@
 
 #define ROW_SIZE 128
 
-#define BD_COUNT 16
+#ifndef BD_COUNT
+#define BD_COUNT 6
+#endif
+
+#if BD_COUNT == 6
+#define BUTTON_PINS_LIST { 0, 1, 2, 3, 4, 5 }
+#elif BD_COUNT == 16
+#define BUTTON_PINS_LIST { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }
+#else
+#error "BD_COUNT must be 6 or 16"
+#endif
+
 #define CONFIG_NAME "config.bin"
 #define CONFIG_NAME_TEMP "config.tmp"
 #define CONFIG_NAME_OLD "config.bin.old"
@@ -13,9 +24,8 @@
 // #define WAKE_ON_GET_PAGE_SERIAL
 #define WAKE_ON_SET_PAGE_SERIAL
 
-// Direct button GPIOs (BTN1..BTN16 -> GP0..GP15)
+// Direct button GPIOs (BTN1..BTN16 -> GP0..GP15; 6-screen builds use BTN1..BTN6)
 #define BUTTON_PIN 0
-#define BUTTON_PINS_LIST { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }
 
 // Dual I2C buses for the two TCA9548A multiplexers
 #define OLED_I2C0_SDA 16

@@ -17,6 +17,7 @@ void setup() {
   init_mux();
   init_button();
   init_oleds(OLED_SPEED, PRE_CHARGE_PERIOD, REFRESH_FREQUENCY);
+  show_boot_splash();
   init_sdcard();
   init_usb();
   post_setup();
