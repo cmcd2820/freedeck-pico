@@ -25,6 +25,12 @@ cmake --build build-6
 cmake -S . -B build-16 -G "NMake Makefiles" -DFREDECK_SCREEN_COUNT=16
 cmake --build build-16
 ```
+```Debian default 6 screen
+sudo apt update
+sudo apt install git cmake build-essential gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+cmake -S . -B build-6
+cmake --build build-6 --parallel "$(nproc)"
+```
 
 The 6-screen firmware displays the fixed FreeDeck/Pico startup splash for three seconds before loading the configured page. The 16-screen firmware keeps its existing startup logos.
 
