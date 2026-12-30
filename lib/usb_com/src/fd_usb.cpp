@@ -146,16 +146,21 @@ static void send_hid_report() {
   }
   static bool has_special_key = false;
   if (special_code != 0) {
-    if (has_special_key == false)
+    if (has_special_key == false) {
       tud_hid_report(REPORT_ID_CONSUMER_CONTROL, &special_code, 2);
+    }
     has_special_key = true;
-    if (special_code == HID_KEY_VOLUME_UP || special_code == HID_KEY_VOLUME_DOWN)
+    if (special_code == HID_KEY_VOLUME_UP || special_code == HID_KEY_VOLUME_DOWN) {
       special_code = 0;
+    }
   } else {
-    // send empty key report (release key) if previously has key pressed
-    tud_hid_report(REPORT_ID_CONSUMER_CONTROL, &special_code, 2);
+    // send empty key report (release key) ONLY if previously had key pressed
+    if (has_special_key) {
+      tud_hid_report(REPORT_ID_CONSUMER_CONTROL, &special_code, 2);
+    }
     has_special_key = false;
   }
+
 }
 
 // Every 10ms, we will sent 1 report for each HID profile (keyboard, mouse etc ..)
