@@ -162,6 +162,13 @@ uint8_t get_command(uint8_t button, uint8_t secondary) {
 
 void on_button_press(uint8_t button_index, uint8_t secondary) {
   last_human_action = board_millis();
+
+  if (tud_suspended()) {
+    tud_remote_wakeup();
+    wake_display_if_needed();
+    woke_display = true;
+    return;
+  }
   woke_display = wake_display_if_needed();
   if (woke_display)
     return;

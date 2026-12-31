@@ -144,10 +144,27 @@ static void send_hid_report() {
     }
     has_keyboard_key = false;
   }
+
   static bool has_special_key = false;
+  static bool last_was_sys_control = false;
+
   if (special_code != 0) {
     if (has_special_key == false) {
-      tud_hid_report(REPORT_ID_CONSUMER_CONTROL, &special_code, 2);
+      // Catch System Control usages (0x81 Power, 0x82 Sleep, 0x83 Wake)
+      // Also catch 0x32 (Consumer Sleep) in case the FreeDeck Configurator sends 0x32
+      if (special_code == HID_USAGE_DESKTOP_SYSTEM_POWER_DOWN ||
+          special_code == HID_USAGE_DESKTOP_SYSTEM_SLEEP ||
+          special_code == HID_USAGE_DESKTOP_SYSTEM_WAKE_UP ||
+          special_code == HID_USAGE_CONSUMER_SLEEP) {
+        uint8_t sys_code = (special_code == HID_USAGE_CONSUMER_SLEEP)
+                               ? HID_USAGE_DESKTOP_SYSTEM_SLEEP
+                               : (uint8_t)special_code;
+        tud_hid_report(REPORT_ID_SYSTEM_CONTROL, &sys_code, sizeof(sys_code));
+        last_was_sys_control = true;
+      } else {
+        tud_hid_report(REPORT_ID_CONSUMER_CONTROL, &special_code, 2);
+        last_was_sys_control = false;
+      }
     }
     has_special_key = true;
     if (special_code == HID_KEY_VOLUME_UP || special_code == HID_KEY_VOLUME_DOWN) {
@@ -156,12 +173,18 @@ static void send_hid_report() {
   } else {
     // send empty key report (release key) ONLY if previously had key pressed
     if (has_special_key) {
-      tud_hid_report(REPORT_ID_CONSUMER_CONTROL, &special_code, 2);
+      if (last_was_sys_control) {
+        uint8_t sys_none = 0;
+        tud_hid_report(REPORT_ID_SYSTEM_CONTROL, &sys_none, sizeof(sys_none));
+        last_was_sys_control = false;
+      } else {
+        tud_hid_report(REPORT_ID_CONSUMER_CONTROL, &special_code, 2);
+      }
     }
     has_special_key = false;
   }
-
 }
+
 
 // Every 10ms, we will sent 1 report for each HID profile (keyboard, mouse etc ..)
 // tud_hid_report_complete_cb() is used to send the next report after previous one is complete
@@ -177,16 +200,22 @@ void process_usb(void) {
   start_ms += interval_ms;
 
   // Remote wakeup
-  if (tud_suspended()) {
-    bool const btn = gpio_get(BUTTON_PIN);
-    if (btn == BUTTON_DOWN)
+  //if (tud_suspended()) {
+  //bool const btn = gpio_get(BUTTON_PIN);
+   // if (btn == BUTTON_DOWN)
       // Wake up host if we are in suspend mode
       // and REMOTE_WAKEUP feature is enabled by host
-      tud_remote_wakeup();
-  } else {
+   //   tud_remote_wakeup();
+  //} else {
     // Send the 1st of report chain, the rest will be sent by tud_hid_report_complete_cb()
+   // send_hid_report();
+ // }
+
+  if (!tud_suspended()) {
     send_hid_report();
   }
+
+
 }
 
 // Invoked when received GET_REPORT control request

@@ -54,7 +54,7 @@ tusb_desc_device_t const desc_device = {.bLength = sizeof(tusb_desc_device_t),
 
                                         .idVendor = USB_VID,
                                         .idProduct = USB_PID,
-                                        .bcdDevice = 0x0100,
+                                        .bcdDevice = 0x0101,
 
                                         .iManufacturer = 0x01,
                                         .iProduct = 0x02,
@@ -77,7 +77,8 @@ uint8_t const *tud_descriptor_device_cb(void) { return (uint8_t const *)&desc_de
 //     TUD_HID_REPORT_DESC_GAMEPAD(HID_REPORT_ID(REPORT_ID_GAMEPAD))};
 uint8_t const desc_hid_report[] = {
     TUD_HID_REPORT_DESC_KEYBOARD(HID_REPORT_ID(REPORT_ID_KEYBOARD)),
-    TUD_HID_REPORT_DESC_CONSUMER(HID_REPORT_ID(REPORT_ID_CONSUMER_CONTROL))};
+    TUD_HID_REPORT_DESC_CONSUMER(HID_REPORT_ID(REPORT_ID_CONSUMER_CONTROL)),
+    TUD_HID_REPORT_DESC_SYSTEM_CONTROL(HID_REPORT_ID(REPORT_ID_SYSTEM_CONTROL))};
 
 // Invoked when received GET HID REPORT DESCRIPTOR
 // Application return pointer to descriptor
