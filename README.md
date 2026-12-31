@@ -47,15 +47,15 @@ The 6-screen firmware displays the fixed FreeDeck/Pico startup splash for three 
 
 ### Stable
 
-The newest stable version can be downloaded [here](https://github.com/koriwi/freedeck-pico/releases) This is the original project.
+The ~~newest~~ stable version can be downloaded [here](https://github.com/koriwi/freedeck-pico/releases) This is the original project.
 
-This fork is available [here](https://github.com/cmcd2820/freedeck-pico/releases) This is the updated firmware with the splash screen or the 16 screens.
+This fork is available [here](https://github.com/cmcd2820/freedeck-pico/releases) This is the updated firmware with the splash screen or the 16 screens and the power and brightness button bugs fixed.
 
 ### Dev
 
 The newest dev version. Has the newest features and fixes, but it may be not be as stable as the Stable version
 
-Can be downloaded [here](https://github.com/koriwi/freedeck-pico/releases/download/dev/freedeck-pico.uf2) NOT this Variant. This goes back to the source
+Can be downloaded [here](https://github.com/koriwi/freedeck-pico/releases/download/dev/freedeck-pico.uf2) NOT this variant. This goes back to the source
 
 ### Fork
 This fork is from [here](https://github.com/cmcd2820/freedeck-pico/) and has NOT been submitted back to the origin because a 16 screen Freedeck is kind of ridiculous. 
