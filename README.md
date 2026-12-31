@@ -18,7 +18,7 @@ Download the compiled firmware or compile it yourself (if you need to make chang
 
 The default build targets the original 6-screen hardware: GPIO-multiplexed buttons and displays, with the SD card on SPI1. The 16-screen profile uses direct GPIO buttons and dual I²C display buses. Build from a Visual Studio Developer PowerShell with `arm-none-eabi-gcc` on `PATH`. To build 16-screen hardware, set `FREDECK_SCREEN_COUNT` to `16`:
 
-Powershell:
+Powershell:  <- I haven't tried these.  I would very much recommend WSL in Debian environment because make on a Windows machine is never fun.
 ```powershell
 cmake -S . -B build-6 -G "NMake Makefiles"
 cmake --build build-6
